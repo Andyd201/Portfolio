@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang } from '../i18n.jsx'
 import { projects } from '../data/content.js'
@@ -5,16 +6,28 @@ import TradingCard from './TradingCard.jsx'
 
 export function ProjectArt({ project }) {
   const { art, cover } = project
+  const [failed, setFailed] = useState(false)
+  const showCover = cover && !failed
   return (
-    <div className="tcg__art" style={{ '--art-from': art.from, '--art-to': art.to }}>
-      {cover ? (
+    <div
+      className="tcg__art"
+      style={{
+        '--art-from': art.from,
+        '--art-to': art.to,
+        ...(showCover && cover.bg ? { background: cover.bg } : null),
+      }}
+    >
+      {showCover ? (
         <img
           className="tcg__cover"
           src={cover.src}
           alt=""
           loading="lazy"
+          onError={() => setFailed(true)}
           style={{
+            objectFit: cover.fit || 'cover',
             objectPosition: cover.position || 'center',
+            padding: cover.padding,
             transform: cover.zoom ? `scale(${cover.zoom})` : undefined,
             transformOrigin: cover.origin,
           }}

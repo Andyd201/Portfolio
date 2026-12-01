@@ -8,4 +8,8 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    // In dev, forward /api to the API started with `npm run dev` in backend/.
+    proxy: { '/api': 'http://localhost:3000' },
+  },
 })

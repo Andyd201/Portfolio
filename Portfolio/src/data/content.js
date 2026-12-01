@@ -232,11 +232,12 @@ export const projects = [
     team: { fr: 'Solo', en: 'Solo' },
     status: { fr: 'Vous êtes dessus', en: "You're on it" },
     art: { glyph: '~$', from: '#1e1b4b', to: '#7c3aed' },
+    cover: { src: '/projects/powered-by-raspberry-pi.png', fit: 'contain', bg: '#ffffff', padding: '10%' },
     summary: {
       fr: 'Ce site, hébergé sur mon propre serveur Linux (Raspberry Pi) derrière Cloudflare Tunnel.',
       en: 'This site, hosted on my own Linux server (Raspberry Pi) behind Cloudflare Tunnel.',
     },
-    stack: ['React', 'Vite', 'Docker', 'Linux', 'Raspberry Pi', 'Cloudflare Tunnel'],
+    stack: ['React', 'Express', 'Docker', 'Raspberry Pi', 'Linux', 'Vitest', 'Cloudflare Tunnel'],
     links: [{ label: { fr: 'Code sur GitHub', en: 'Code on GitHub' }, href: 'https://github.com/Andyd201/Portfolio' }],
     context: {
       fr: "Plutôt qu'un hébergeur clé en main, j'ai voulu héberger mon site moi-même pour apprendre comment tout fonctionne, du serveur au nom de domaine.",
@@ -249,6 +250,11 @@ export const projects = [
     did: [
       { fr: 'Interface en React (Vite), bilingue français/anglais', en: 'React (Vite) interface, bilingual French/English' },
       { fr: 'Serveur Linux sur Raspberry Pi, avec le site dans un conteneur Docker', en: 'Linux server on a Raspberry Pi, with the site in a Docker container' },
+      {
+        fr: 'Petite API Express qui lit les stats du Pi en direct (temps allumé, température CPU, charge, mémoire), affichées en bas du site',
+        en: 'Small Express API reading the Pi’s live stats (uptime, CPU temperature, load, memory), shown at the bottom of the site',
+      },
+      { fr: 'nginx sert le site et redirige /api vers l’API, le tout dans Docker Compose', en: 'nginx serves the site and proxies /api to the API, all in Docker Compose' },
       { fr: 'Exposition sécurisée avec Cloudflare Tunnel, sans ouvrir de ports', en: 'Secure exposure with Cloudflare Tunnel, no open ports' },
     ],
     learned: {
@@ -363,6 +369,14 @@ export const ui = {
   },
   writeMe: { fr: 'M’écrire', en: 'Email me' },
   mailSubject: { fr: 'Stage – Andy Douangpanya', en: 'Internship – Andy Douangpanya' },
+  server: {
+    online: { fr: 'En ligne', en: 'Online' },
+    uptime: { fr: 'Allumé depuis', en: 'Up for' },
+    temp: { fr: 'Température CPU', en: 'CPU temp' },
+    load: { fr: 'Charge', en: 'Load' },
+    memory: { fr: 'Mémoire', en: 'Memory' },
+    days: { fr: 'j', en: 'd' },
+  },
   footerHost: {
     fr: 'Ce site tourne sur un Raspberry Pi à Montréal, derrière Cloudflare Tunnel.',
     en: 'This site runs on a Raspberry Pi in Montréal, behind Cloudflare Tunnel.',

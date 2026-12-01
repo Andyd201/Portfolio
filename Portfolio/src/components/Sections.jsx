@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useLang } from '../i18n.jsx'
 import { about, journey, profile, projects, skills, ui } from '../data/content.js'
 import ProjectCard from './ProjectCard.jsx'
+import ServerStatus from './ServerStatus.jsx'
 
 function SectionHead({ kicker, title, intro }) {
   const { t } = useLang()
@@ -138,15 +139,11 @@ export function Contact() {
 }
 
 export function Footer() {
-  const { t } = useLang()
   return (
     <footer className="site-footer">
       <div className="container site-footer__row">
-        <p>
-          <span className="pi-dot" aria-hidden="true" />
-          {t(ui.footerHost)}
-        </p>
-        <p>© {new Date().getFullYear()} {profile.name}</p>
+        <ServerStatus />
+        <p className="site-footer__copy">© {new Date().getFullYear()} {profile.name}</p>
       </div>
     </footer>
   )
