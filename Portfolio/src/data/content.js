@@ -232,7 +232,7 @@ export const projects = [
     team: { fr: 'Solo', en: 'Solo' },
     status: { fr: 'Vous êtes dessus', en: "You're on it" },
     art: { glyph: '~$', from: '#1e1b4b', to: '#7c3aed' },
-    cover: { src: '/projects/powered-by-raspberry-pi.png', fit: 'contain', bg: '#ffffff', padding: '10%' },
+    cover: { src: '/projects/powered-by-raspberry-pi.webp', fit: 'contain', bg: '#ffffff', padding: '10%' },
     summary: {
       fr: 'Ce site, hébergé sur mon propre serveur Linux (Raspberry Pi) derrière Cloudflare Tunnel.',
       en: 'This site, hosted on my own Linux server (Raspberry Pi) behind Cloudflare Tunnel.',
