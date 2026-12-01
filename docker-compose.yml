@@ -1,0 +1,10 @@
+# Run on the Raspberry Pi:  docker compose up -d --build
+# Point the Cloudflare Tunnel at http://localhost:8080
+services:
+  web:
+    build: ./Portfolio
+    container_name: portfolio-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+  # backend + postgres will be added in week 3
